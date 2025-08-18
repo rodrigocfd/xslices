@@ -1,5 +1,15 @@
 package xslices
 
+// Returns true if the predicate returns true for all elements.
+func AllTrueFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) bool {
+	for _, elem := range src {
+		if !pred(elem) {
+			return false
+		}
+	}
+	return true
+}
+
 // Counts how many times the predicate returns true.
 func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	count := 0

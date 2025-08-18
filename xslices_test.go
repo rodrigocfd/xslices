@@ -4,6 +4,17 @@ import (
 	"fmt"
 )
 
+func ExampleAllTrueFunc() {
+	nums := []int{51, 52, 53}
+
+	allGreaterThan50 := AllTrueFunc(nums, func(n int) bool {
+		return n > 50
+	})
+
+	fmt.Printf("All numbers greater than 50: %t", allGreaterThan50)
+	// Output: All numbers greater than 50: true
+}
+
 func ExampleCountFunc() {
 	nums := []int{33, 12, 40, 21}
 
