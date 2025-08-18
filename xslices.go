@@ -1,5 +1,16 @@
 package xslices
 
+// Counts how many times the predicate returns true.
+func CountFunc[T any](src []T, pred func(elem T) bool) int {
+	count := 0
+	for _, elem := range src {
+		if pred(elem) {
+			count++
+		}
+	}
+	return count
+}
+
 // Returns a new slice with each element mapped into a new one, according to the
 // given callback.
 func Map[T, U any](src []T, fun func(index int, elem T) U) []U {

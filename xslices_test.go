@@ -4,6 +4,17 @@ import (
 	"fmt"
 )
 
+func ExampleCountFunc() {
+	nums := []int{33, 12, 40, 21}
+
+	nGreaterThan20 := CountFunc(nums, func(n int) bool {
+		return n > 20
+	})
+
+	fmt.Printf("Numbers greater than 20: %d\n", nGreaterThan20)
+	// Output: Numbers greater than 20: 3
+}
+
 func ExampleMap() {
 	strs := []string{"abc", "xy", "1234"}
 
