@@ -9,3 +9,31 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	}
 	return mapped
 }
+
+// Returns a subslice without the first and last elements which contiguously
+// match the given element.
+func Trim[T comparable](src []T, elem T) []T {
+	return TrimRight(TrimLeft(src, elem), elem)
+}
+
+// Returns a subslice without the first elements which contiguously match the
+// given element.
+func TrimLeft[T comparable](src []T, elem T) []T {
+	for i := range len(src) {
+		if src[i] != elem {
+			return src[i:]
+		}
+	}
+	return []T{}
+}
+
+// Returns a subslice without the last elements which contiguously match the
+// given element.
+func TrimRight[T comparable](src []T, elem T) []T {
+	for i := len(src) - 1; i >= 0; i-- {
+		if src[i] != elem {
+			return src[:i+1]
+		}
+	}
+	return []T{}
+}
