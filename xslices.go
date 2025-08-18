@@ -1,6 +1,6 @@
 package xslices
 
-// Returns true if the predicate returns true for all elements.
+// AllTrueFunc returns true if the predicate returns true for all elements.
 func AllTrueFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) bool {
 	for _, elem := range src {
 		if !pred(elem) {
@@ -10,7 +10,7 @@ func AllTrueFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) bool {
 	return true
 }
 
-// Counts how many times the predicate returns true.
+// CountFunc counts how many times the predicate returns true.
 func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	count := 0
 	for _, elem := range src {
@@ -21,8 +21,8 @@ func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	return count
 }
 
-// Returns a new slice with each element mapped into a new one, according to the
-// given callback.
+// Map returns a new slice with each element mapped into a new one, according to
+// the given callback.
 func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	mapped := make([]U, 0, len(src))
 	for i := range len(src) {
@@ -31,21 +31,21 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	return mapped
 }
 
-// Returns a newly allocated slice with each element copied.
+// ShallowCopy returns a newly allocated slice with each element copied.
 func ShallowCopy[T any](src []T) []T {
 	cloned := make([]T, len(src))
 	copy(cloned, src)
 	return cloned
 }
 
-// Returns a subslice without the first and last elements which contiguously
-// match the given element.
+// Trim returns a subslice without the first and last elements which
+// contiguously match the given element.
 func Trim[T comparable](src []T, elem T) []T {
 	return TrimRight(TrimLeft(src, elem), elem)
 }
 
-// Returns a subslice without the first elements which contiguously match the
-// given element.
+// TrimLeft returns a subslice without the first elements which contiguously
+// match the given element.
 func TrimLeft[T comparable](src []T, elem T) []T {
 	for i := range len(src) {
 		if src[i] != elem {
@@ -55,8 +55,8 @@ func TrimLeft[T comparable](src []T, elem T) []T {
 	return []T{}
 }
 
-// Returns a subslice without the last elements which contiguously match the
-// given element.
+// TrimRight returns a subslice without the last elements which contiguously
+// match the given element.
 func TrimRight[T comparable](src []T, elem T) []T {
 	for i := len(src) - 1; i >= 0; i-- {
 		if src[i] != elem {
