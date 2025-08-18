@@ -21,6 +21,13 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	return mapped
 }
 
+// Returns a newly allocated slice with each element copied.
+func ShallowCopy[T any](src []T) []T {
+	cloned := make([]T, len(src))
+	copy(cloned, src)
+	return cloned
+}
+
 // Returns a subslice without the first and last elements which contiguously
 // match the given element.
 func Trim[T comparable](src []T, elem T) []T {

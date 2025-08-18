@@ -26,6 +26,15 @@ func ExampleMap() {
 	// Output: [3 2 4]
 }
 
+func ExampleShallowCopy() {
+	nums := []int{30, 40, 50}
+
+	cloned := ShallowCopy(nums)
+
+	fmt.Println(cloned)
+	// Output: [30 40 50]
+}
+
 func ExampleTrim() {
 	nums := []int{9, 9, 1, 2, 3, 9}
 
