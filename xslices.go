@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// AllTrueFunc returns true if the predicate returns true for all elements. The
+// AllTrueFunc returns true if pred returns true for all elements in src. The
 // iteration stops at the first return of false.
 func AllTrueFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) bool {
 	for i, v := range src {
@@ -36,8 +36,8 @@ func CollectSecond[T, U any](seq iter.Seq2[T, U]) []U {
 	return res
 }
 
-// CountFunc calls the predicate for each element of the slice, and counts how
-// many times the predicate returns true.
+// CountFunc calls pred for each element in src, and counts how many times pred
+// returns true.
 func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	count := 0
 	for i, v := range src {
@@ -48,8 +48,8 @@ func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	return count
 }
 
-// Filter iterates over the indexes and values of a slice to which the predicate
-// returns true.
+// Filter calls pred for each element in src. If pred returns true, the index
+// and value of this element will be returned in the [iter.Seq2].
 func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[int, T] {
 	return func(yield func(int, T) bool) {
 		for i, v := range src {
@@ -62,9 +62,11 @@ func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[i
 	}
 }
 
-// IndexFunc is similar to [slices.Index], but the predicate also includes the
-// element index. It returns the index of the first element to which the
-// predicate returns true.
+// IndexFunc is similar to [slices.Index], but pred also includes the element
+// index.
+//
+// IndexFunc returns the index of the first element to which pred returns true,
+// or -1 if none.
 func IndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
 	for i, v := range src {
 		if pred(i, v) {
@@ -85,8 +87,8 @@ func LastIndex[S ~[]T, T comparable](src S, elem T) int {
 	return -1
 }
 
-// LastIndexFunc returns the index of the last element to which the predicate
-// returns true.
+// LastIndexFunc returns the index of the last element to which pred returns
+// true.
 func LastIndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if pred(i, src[i]) {
@@ -96,8 +98,8 @@ func LastIndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int 
 	return -1
 }
 
-// Map returns a new slice with each element mapped into a new one, according to
-// the given callback.
+// Map returns a new slice with each element in src mapped into a new one,
+// according to fun.
 func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	mapped := make([]U, 0, len(src))
 	for i := range len(src) {
@@ -106,13 +108,11 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	return mapped
 }
 
-// Reduce calls the supplied function for the first element of the slice,
-// passing initVal in the acc argument. Then it calls the supplied function for
-// each subsequent element of the slice, passing the previously returned value
-// in the acc argument.
+// Reduce calls fun for the first element in src, passing initVal in the acc
+// argument. Then it calls fun for each subsequent element in src, passing the
+// previously returned value in the acc argument.
 //
-// The final result of running the supplied function across all elements of the
-// slice is a single value.
+// The final result of running fun across all elements in src is a single value.
 func Reduce[S ~[]T, T, U any](src S, initVal U, fun func(acc U, index int, elem T) U) U {
 	acc := initVal
 	for i, v := range src {
@@ -128,12 +128,12 @@ func ShallowClone[T any](src []T) []T {
 	return cloned
 }
 
-// Split iterates over slices over the original slice, separated by the given
-// separator.
-func Split[S ~[]T, T comparable](src S, separator T) iter.Seq[[]T] {
+// Split returns an [iter.Seq] with subslices over the original src, separated
+// by sep.
+func Split[S ~[]T, T comparable](src S, sep T) iter.Seq[[]T] {
 	return func(yield func([]T) bool) {
 		for {
-			sepIdx := slices.Index(src, separator)
+			sepIdx := slices.Index(src, sep)
 			if sepIdx == -1 { // separator not found
 				yield(src) // last part with all remaining elements
 				break
@@ -147,13 +147,13 @@ func Split[S ~[]T, T comparable](src S, separator T) iter.Seq[[]T] {
 }
 
 // Trim returns a subslice without the first and last elements which
-// contiguously match the given element.
+// contiguously match elem.
 func Trim[T comparable](src []T, elem T) []T {
 	return TrimRight(TrimLeft(src, elem), elem)
 }
 
 // TrimLeft returns a subslice without the first elements which contiguously
-// match the given element.
+// match elem.
 func TrimLeft[T comparable](src []T, elem T) []T {
 	for i := range len(src) {
 		if src[i] != elem {
@@ -164,7 +164,7 @@ func TrimLeft[T comparable](src []T, elem T) []T {
 }
 
 // TrimRight returns a subslice without the last elements which contiguously
-// match the given element.
+// match elem.
 func TrimRight[T comparable](src []T, elem T) []T {
 	for i := len(src) - 1; i >= 0; i-- {
 		if src[i] != elem {
