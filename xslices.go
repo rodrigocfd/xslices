@@ -48,10 +48,10 @@ func CountFunc[T any](src []T, pred func(elem T) bool) int {
 
 // Filter iterates over the indexes and values of a slice, to which the
 // predicate returns true.
-func Filter[S ~[]T, T any](src S, pred func(elem T) bool) iter.Seq2[int, T] {
+func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[int, T] {
 	return func(yield func(int, T) bool) {
 		for i, v := range src {
-			if pred(v) {
+			if pred(i, v) {
 				if !yield(i, v) {
 					break
 				}

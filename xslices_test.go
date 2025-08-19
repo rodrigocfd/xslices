@@ -48,16 +48,18 @@ func ExampleCountFunc() {
 }
 
 func ExampleFilter() {
-	nums := []int{-5, 10, -3, 8}
+	strs := []string{"abc", "yyy", "axx"}
 
-	for i, num := range Filter(nums, func(num int) bool {
-		return num < 0
-	}) {
-		fmt.Printf("Number %d (#%d) is negative\n", num, i)
+	seq := Filter(strs, func(i int, s string) bool {
+		return s[0] == 'a'
+	})
+
+	for i, s := range seq {
+		fmt.Printf("%d : %s starts with a\n", i, s)
 	}
 	// Output:
-	// Number -5 (#0) is negative
-	// Number -3 (#2) is negative
+	// 0 : abc starts with a
+	// 2 : axx starts with a
 }
 
 func ExampleLastIndex() {
