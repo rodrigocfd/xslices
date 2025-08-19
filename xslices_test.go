@@ -5,25 +5,25 @@ import (
 )
 
 func ExampleAllTrueFunc() {
-	nums := []int{51, 52, 53}
+	nums := []int{3, 4, 5}
 
 	allGreaterThan50 := AllTrueFunc(nums, func(n int) bool {
-		return n > 50
+		return n > 0
 	})
 
-	fmt.Printf("All numbers greater than 50: %t", allGreaterThan50)
-	// Output: All numbers greater than 50: true
+	fmt.Printf("All numbers are positive: %t", allGreaterThan50)
+	// Output: All numbers are positive: true
 }
 
 func ExampleCountFunc() {
-	nums := []int{33, 12, 40, 21}
+	nums := []int{33, -12, 40, 21}
 
-	nGreaterThan20 := CountFunc(nums, func(n int) bool {
-		return n > 20
+	nPositive := CountFunc(nums, func(n int) bool {
+		return n > 0
 	})
 
-	fmt.Printf("Numbers greater than 20: %d\n", nGreaterThan20)
-	// Output: Numbers greater than 20: 3
+	fmt.Printf("Positive numbers: %d\n", nPositive)
+	// Output: Positive numbers: 3
 }
 
 func ExampleLastIndex() {
