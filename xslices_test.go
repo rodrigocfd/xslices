@@ -7,11 +7,11 @@ import (
 func ExampleAllTrueFunc() {
 	nums := []int{3, 4, 5}
 
-	allGreaterThan50 := AllTrueFunc(nums, func(n int) bool {
+	allPositive := AllTrueFunc(nums, func(n int) bool {
 		return n > 0
 	})
 
-	fmt.Printf("All numbers are positive: %t", allGreaterThan50)
+	fmt.Printf("All numbers are positive: %t", allPositive)
 	// Output: All numbers are positive: true
 }
 
