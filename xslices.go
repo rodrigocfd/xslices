@@ -92,8 +92,8 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	return mapped
 }
 
-// ShallowCopy returns a newly allocated slice with each element copied.
-func ShallowCopy[T any](src []T) []T {
+// ShallowClone returns a newly allocated slice with each element copied.
+func ShallowClone[T any](src []T) []T {
 	cloned := make([]T, len(src))
 	copy(cloned, src)
 	return cloned

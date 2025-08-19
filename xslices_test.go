@@ -92,10 +92,10 @@ func ExampleMap() {
 	// Output: [3 2 4]
 }
 
-func ExampleShallowCopy() {
+func ExampleShallowClone() {
 	nums := []int{30, 40, 50}
 
-	cloned := ShallowCopy(nums)
+	cloned := ShallowClone(nums)
 
 	fmt.Println(cloned)
 	// Output: [30 40 50]
