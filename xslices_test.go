@@ -26,6 +26,19 @@ func ExampleCountFunc() {
 	// Output: Positive numbers: 3
 }
 
+func ExampleFilter() {
+	nums := []int{-5, 10, -3, 8}
+
+	for i, num := range Filter(nums, func(num int) bool {
+		return num < 0
+	}) {
+		fmt.Printf("Number %d (#%d) is negative\n", num, i)
+	}
+	// Output:
+	// Number -5 (#0) is negative
+	// Number -3 (#2) is negative
+}
+
 func ExampleLastIndex() {
 	nums := []int{55, 10, 10, 9, 33}
 

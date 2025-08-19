@@ -26,6 +26,20 @@ func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	return count
 }
 
+// Filter iterates over the indexes and values of a slice, to which the
+// predicate returns true.
+func Filter[S ~[]T, T any](src S, pred func(elem T) bool) iter.Seq2[int, T] {
+	return func(yield func(int, T) bool) {
+		for i, v := range src {
+			if pred(v) {
+				if !yield(i, v) {
+					break
+				}
+			}
+		}
+	}
+}
+
 // LastIndex returns the index of the last occurrence of elem in src, or -1 if
 // not present.
 func LastIndex[S ~[]T, T comparable](src S, elem T) int {
