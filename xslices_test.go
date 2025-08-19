@@ -105,6 +105,18 @@ func ExampleMap() {
 	// Output: [3 2 4]
 }
 
+func ExampleReduce() {
+	runes := []rune{'x', 'y', 'z'}
+	initStr := "aaa"
+
+	finalStr := Reduce(runes, initStr, func(acc string, i int, r rune) string {
+		return acc + string(r)
+	})
+
+	fmt.Println(finalStr)
+	// Output: aaaxyz
+}
+
 func ExampleShallowClone() {
 	nums := []int{30, 40, 50}
 

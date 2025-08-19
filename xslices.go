@@ -106,6 +106,21 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 	return mapped
 }
 
+// Reduce calls the supplied function for the first element of the slice,
+// passing initVal in the acc argument. Then it calls the supplied function for
+// each subsequent element of the slice, passing the previously returned value
+// in the acc argument.
+//
+// The final result of running the supplied function across all elements of the
+// slice is a single value.
+func Reduce[S ~[]T, T, U any](src S, initVal U, fun func(acc U, index int, elem T) U) U {
+	acc := initVal
+	for i, v := range src {
+		acc = fun(acc, i, v)
+	}
+	return acc
+}
+
 // ShallowClone returns a newly allocated slice with each element copied.
 func ShallowClone[T any](src []T) []T {
 	cloned := make([]T, len(src))
