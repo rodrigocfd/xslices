@@ -15,6 +15,26 @@ func AllTrueFunc[S ~[]T, T any](src S, pred func(elem T) bool) bool {
 	return true
 }
 
+// CollectFirst is similar to [slices.Collect], but it collects only the first
+// value of each [iter.Seq2] into a new slice. The second value is discarded.
+func CollectFirst[T, U any](seq iter.Seq2[T, U]) []T {
+	res := make([]T, 0)
+	for v := range seq {
+		res = append(res, v)
+	}
+	return res
+}
+
+// CollectSecond is similar to [slices.Collect], but it collects only the second
+// value of each [iter.Seq2] into a new slice. The first value is discarded.
+func CollectSecond[T, U any](seq iter.Seq2[T, U]) []U {
+	res := make([]U, 0)
+	for _, v := range seq {
+		res = append(res, v)
+	}
+	return res
+}
+
 // CountFunc counts how many times the predicate returns true.
 func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	count := 0

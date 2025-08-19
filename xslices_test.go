@@ -2,6 +2,7 @@ package xslices
 
 import (
 	"fmt"
+	"slices"
 )
 
 func ExampleAllTrueFunc() {
@@ -13,6 +14,26 @@ func ExampleAllTrueFunc() {
 
 	fmt.Printf("All numbers are positive: %t", allPositive)
 	// Output: All numbers are positive: true
+}
+
+func ExampleCollectFirst() {
+	nums := []int{44, 45, 46}
+	all := slices.All(nums)
+
+	indexes := CollectFirst(all)
+
+	fmt.Println(indexes)
+	// Output: [0 1 2]
+}
+
+func ExampleCollectSecond() {
+	nums := []int{44, 45, 46}
+	all := slices.All(nums)
+
+	indexes := CollectSecond(all)
+
+	fmt.Println(indexes)
+	// Output: [44 45 46]
 }
 
 func ExampleCountFunc() {
