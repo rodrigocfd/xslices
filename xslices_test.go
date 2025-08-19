@@ -5,17 +5,6 @@ import (
 	"slices"
 )
 
-func ExampleAllTrueFunc() {
-	strs := []string{"abc", "ayy", "axx"}
-
-	allStartWithA := AllTrueFunc(strs, func(i int, s string) bool {
-		return s[0] == 'a'
-	})
-
-	fmt.Println("All strings start with a?", allStartWithA)
-	// Output: All strings start with a? true
-}
-
 func ExampleCollectFirst() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
@@ -45,6 +34,26 @@ func ExampleCountFunc() {
 
 	fmt.Println("How many start with a:", nStartWithA)
 	// Output: How many start with a: 2
+}
+
+func ExampleEvery() {
+	nums := []int{3, 3, 3, 3}
+
+	onlyThree := Every(nums, 3)
+
+	fmt.Println("All elements are 3:", onlyThree)
+	// Output: All elements are 3: true
+}
+
+func ExampleEveryFunc() {
+	strs := []string{"abc", "ayy", "axx"}
+
+	allStartWithA := EveryFunc(strs, func(i int, s string) bool {
+		return s[0] == 'a'
+	})
+
+	fmt.Println("All strings start with a?", allStartWithA)
+	// Output: All strings start with a? true
 }
 
 func ExampleFilter() {

@@ -5,17 +5,6 @@ import (
 	"slices"
 )
 
-// AllTrueFunc returns true if pred returns true for all elements in src. The
-// iteration stops at the first return of false.
-func AllTrueFunc[T any](src []T, pred func(index int, elem T) bool) bool {
-	for i, v := range src {
-		if !pred(i, v) {
-			return false
-		}
-	}
-	return true
-}
-
 // CollectFirst is similar to [slices.Collect], but it collects only the first
 // value of each [iter.Seq2] into a new slice. The second value is discarded.
 func CollectFirst[T, U any](seq iter.Seq2[T, U]) []T {
@@ -46,6 +35,28 @@ func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 		}
 	}
 	return count
+}
+
+// Every returns true if all elements in src are equal to elem. The iteration
+// stops at the first different element.
+func Every[T comparable](src []T, elem T) bool {
+	for _, v := range src {
+		if v != elem {
+			return false
+		}
+	}
+	return true
+}
+
+// EveryFunc returns true if pred returns true for all elements in src. The
+// iteration stops at the first return of false.
+func EveryFunc[T any](src []T, pred func(index int, elem T) bool) bool {
+	for i, v := range src {
+		if !pred(i, v) {
+			return false
+		}
+	}
+	return true
 }
 
 // Filter calls pred for each element in src. If pred returns true, the index
