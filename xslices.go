@@ -62,6 +62,18 @@ func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[i
 	}
 }
 
+// IndexFunc is similar to [slices.Index], but the predicate also includes the
+// element index. It returns the index of the first element to which the
+// predicate returns true.
+func IndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
+	for i, v := range src {
+		if pred(i, v) {
+			return i
+		}
+	}
+	return -1
+}
+
 // LastIndex returns the index of the last occurrence of elem in src, or -1 if
 // not present.
 func LastIndex[S ~[]T, T comparable](src S, elem T) int {

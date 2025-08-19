@@ -62,6 +62,17 @@ func ExampleFilter() {
 	// 2 : axx starts with a
 }
 
+func ExampleIndexFunc() {
+	strs := []string{"bbb", "axx", "app"}
+
+	i := IndexFunc(strs, func(i int, s string) bool {
+		return s[0] == 'a'
+	})
+
+	fmt.Println("Index of first string start with a:", i)
+	// Output: Index of first string start with a: 1
+}
+
 func ExampleLastIndex() {
 	nums := []int{55, 10, 10, 9, 33}
 
