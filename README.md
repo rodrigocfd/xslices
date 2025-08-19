@@ -14,7 +14,7 @@ go get -u github.com/rodrigocfd/xslices
 
 Documentation
 
-* https://pkg.go.dev/github.com/rodrigocfd/xslices
+* https://pkg.go.dev/github.com/rodrigocfd/xslices#pkg-index
 
 ## License
 
