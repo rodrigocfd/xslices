@@ -117,6 +117,13 @@ func ExampleReduce() {
 	// Output: aaaxyz
 }
 
+func ExampleRemoveDuplicates() {
+	nums := []int{1, 1, 2, 3, 3, 4}
+	nums = RemoveDuplicates(nums)
+	fmt.Println(nums)
+	// Output: [1 2 3 4]
+}
+
 func ExampleShallowClone() {
 	nums := []int{30, 40, 50}
 

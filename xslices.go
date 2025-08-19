@@ -121,6 +121,32 @@ func Reduce[T, U any](src []T, initVal U, fun func(acc U, index int, elem T) U) 
 	return acc
 }
 
+// RemoveDuplicates removes all the duplicated elements in src. In the case of
+// duplicates, the first element is kept, the subsequent ones are removed.
+//
+// The returned slice points to the same memory of the original src, that is, no
+// new allocation is made.
+func RemoveDuplicates[S ~[]T, T comparable](src S) S {
+	if len(src) < 2 {
+		return src
+	}
+
+	curIdx := 1
+NextElem:
+	for curIdx < len(src) {
+		for i := 0; i < curIdx; i++ {
+			if src[curIdx] == src[i] {
+				copy(src[i:len(src)-1], src[i+1:])
+				clear(src[len(src)-1:])
+				src = src[:len(src)-1]
+				continue NextElem
+			}
+		}
+		curIdx++
+	}
+	return src
+}
+
 // ShallowClone returns a newly allocated slice with each element copied.
 func ShallowClone[S ~[]T, T any](src S) S {
 	cloned := make([]T, len(src))
