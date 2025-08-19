@@ -6,7 +6,7 @@ import (
 )
 
 // AllTrueFunc returns true if the predicate returns true for all elements.
-func AllTrueFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) bool {
+func AllTrueFunc[S ~[]T, T any](src S, pred func(elem T) bool) bool {
 	for _, elem := range src {
 		if !pred(elem) {
 			return false
@@ -39,7 +39,7 @@ func LastIndex[S ~[]T, T comparable](src S, elem T) int {
 
 // LastIndexFunc returns the index of the last element to which the predicate
 // returns true.
-func LastIndexFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) int {
+func LastIndexFunc[S ~[]T, T any](src S, pred func(elem T) bool) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if pred(src[i]) {
 			return i
