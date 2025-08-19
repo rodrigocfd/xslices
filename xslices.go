@@ -5,6 +5,16 @@ import (
 	"slices"
 )
 
+// AppendN appends n copies of elem to src, returning the new slice. If n is
+// negative, AppendN panics.
+func AppendN[S ~[]T, T any](src S, n int, elem T) S {
+	res := slices.Grow(src, n)
+	for range n {
+		res = append(res, elem)
+	}
+	return res
+}
+
 // CollectFirst is similar to [slices.Collect], but it collects only the first
 // value of each [iter.Seq2] into a new slice. The second value is discarded.
 func CollectFirst[T, U any](seq iter.Seq2[T, U]) []T {

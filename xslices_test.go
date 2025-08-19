@@ -5,6 +5,13 @@ import (
 	"slices"
 )
 
+func ExampleAppendN() {
+	nums := []int{4, 5, 6}
+	nums = AppendN(nums, 3, 900)
+	fmt.Println(nums)
+	// Output: [4 5 6 900 900 900]
+}
+
 func ExampleCollectFirst() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
