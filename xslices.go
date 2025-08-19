@@ -7,7 +7,7 @@ import (
 
 // AppendN appends n copies of elem to src, returning the new slice. If n is
 // negative, AppendN panics.
-func AppendN[S ~[]T, T any](src S, n int, elem T) S {
+func AppendN[S ~[]E, E any](src S, n int, elem E) S {
 	res := slices.Grow(src, n)
 	for range n {
 		res = append(res, elem)
@@ -17,8 +17,8 @@ func AppendN[S ~[]T, T any](src S, n int, elem T) S {
 
 // CollectFirst is similar to [slices.Collect], but it collects only the first
 // value of each [iter.Seq2] into a new slice. The second value is discarded.
-func CollectFirst[T, U any](seq iter.Seq2[T, U]) []T {
-	res := make([]T, 0)
+func CollectFirst[A, B any](seq iter.Seq2[A, B]) []A {
+	res := make([]A, 0)
 	for v := range seq {
 		res = append(res, v)
 	}
@@ -27,8 +27,8 @@ func CollectFirst[T, U any](seq iter.Seq2[T, U]) []T {
 
 // CollectSecond is similar to [slices.Collect], but it collects only the second
 // value of each [iter.Seq2] into a new slice. The first value is discarded.
-func CollectSecond[T, U any](seq iter.Seq2[T, U]) []U {
-	res := make([]U, 0)
+func CollectSecond[A, B any](seq iter.Seq2[A, B]) []B {
+	res := make([]B, 0)
 	for _, v := range seq {
 		res = append(res, v)
 	}
@@ -37,7 +37,7 @@ func CollectSecond[T, U any](seq iter.Seq2[T, U]) []U {
 
 // CountFunc calls pred for each element in src, and counts how many times pred
 // returns true.
-func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
+func CountFunc[E any](src []E, pred func(index int, elem E) bool) int {
 	count := 0
 	for i, v := range src {
 		if pred(i, v) {
@@ -49,7 +49,7 @@ func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 
 // Every returns true if all elements in src are equal to elem. The iteration
 // stops at the first different element.
-func Every[T comparable](src []T, elem T) bool {
+func Every[E comparable](src []E, elem E) bool {
 	for _, v := range src {
 		if v != elem {
 			return false
@@ -60,7 +60,7 @@ func Every[T comparable](src []T, elem T) bool {
 
 // EveryFunc returns true if pred returns true for all elements in src. The
 // iteration stops at the first return of false.
-func EveryFunc[T any](src []T, pred func(index int, elem T) bool) bool {
+func EveryFunc[E any](src []E, pred func(index int, elem E) bool) bool {
 	for i, v := range src {
 		if !pred(i, v) {
 			return false
@@ -71,8 +71,8 @@ func EveryFunc[T any](src []T, pred func(index int, elem T) bool) bool {
 
 // Filter calls pred for each element in src. If pred returns true, the index
 // and value of this element will be returned in the [iter.Seq2].
-func Filter[T any](src []T, pred func(index int, elem T) bool) iter.Seq2[int, T] {
-	return func(yield func(int, T) bool) {
+func Filter[E any](src []E, pred func(index int, elem E) bool) iter.Seq2[int, E] {
+	return func(yield func(int, E) bool) {
 		for i, v := range src {
 			if pred(i, v) {
 				if !yield(i, v) {
@@ -86,14 +86,14 @@ func Filter[T any](src []T, pred func(index int, elem T) bool) iter.Seq2[int, T]
 // Group runs fun for each element in src. The value returned by fun is used as
 // the key for the resulting map, each key will contain a slice with the
 // correspondent elements.
-func Group[S ~[]T, T any, K comparable](src S, fun func(index int, elem T) K) map[K]S {
+func Group[S ~[]E, E any, K comparable](src S, fun func(index int, elem E) K) map[K]S {
 	finalMap := make(map[K]S, len(src))
 	for i, v := range src {
 		key := fun(i, v)
 		if list, ok := finalMap[key]; ok {
 			finalMap[key] = append(list, v)
 		} else {
-			finalMap[key] = []T{v}
+			finalMap[key] = []E{v}
 		}
 	}
 	return finalMap
@@ -104,7 +104,7 @@ func Group[S ~[]T, T any, K comparable](src S, fun func(index int, elem T) K) ma
 //
 // IndexFunc returns the index of the first element to which pred returns true,
 // or -1 if none.
-func IndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
+func IndexFunc[E any](src []E, pred func(index int, elem E) bool) int {
 	for i, v := range src {
 		if pred(i, v) {
 			return i
@@ -115,7 +115,7 @@ func IndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
 
 // LastIndex returns the index of the last occurrence of elem in src, or -1 if
 // not present.
-func LastIndex[T comparable](src []T, elem T) int {
+func LastIndex[E comparable](src []E, elem E) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if elem == src[i] {
 			return i
@@ -126,7 +126,7 @@ func LastIndex[T comparable](src []T, elem T) int {
 
 // LastIndexFunc returns the index of the last element to which pred returns
 // true.
-func LastIndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
+func LastIndexFunc[E any](src []E, pred func(index int, elem E) bool) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if pred(i, src[i]) {
 			return i
@@ -135,10 +135,10 @@ func LastIndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	return -1
 }
 
-// Map returns a new slice with each element in src mapped into a new one,
-// according to fun.
-func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
-	mapped := make([]U, 0, len(src))
+// Map returns a new slice with each element E in src mapped into a new element
+// R, according to fun.
+func Map[E, R any](src []E, fun func(index int, elem E) R) []R {
+	mapped := make([]R, 0, len(src))
 	for i := range len(src) {
 		mapped = append(mapped, fun(i, src[i]))
 	}
@@ -150,7 +150,7 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 // previously returned value in the acc argument.
 //
 // The final result of running fun across all elements in src is a single value.
-func Reduce[T, U any](src []T, initVal U, fun func(acc U, index int, elem T) U) U {
+func Reduce[E, R any](src []E, initVal R, fun func(acc R, index int, elem E) R) R {
 	acc := initVal
 	for i, v := range src {
 		acc = fun(acc, i, v)
@@ -163,7 +163,7 @@ func Reduce[T, U any](src []T, initVal U, fun func(acc U, index int, elem T) U) 
 //
 // The returned slice points to the same memory of the original src, that is, no
 // new allocation is made.
-func RemoveDuplicates[S ~[]T, T comparable](src S) S {
+func RemoveDuplicates[S ~[]E, E comparable](src S) S {
 	if len(src) < 2 {
 		return src
 	}
@@ -185,15 +185,15 @@ NextElem:
 }
 
 // ShallowClone returns a newly allocated slice with each element copied.
-func ShallowClone[S ~[]T, T any](src S) S {
-	cloned := make([]T, len(src))
+func ShallowClone[S ~[]E, E any](src S) S {
+	cloned := make([]E, len(src))
 	copy(cloned, src)
 	return cloned
 }
 
 // Split returns an [iter.Seq] with subslices over the original src, separated
 // by sep.
-func Split[S ~[]T, T comparable](src S, sep T) iter.Seq[S] {
+func Split[S ~[]E, E comparable](src S, sep E) iter.Seq[S] {
 	return func(yield func(S) bool) {
 		for {
 			sepIdx := slices.Index(src, sep)
@@ -211,28 +211,28 @@ func Split[S ~[]T, T comparable](src S, sep T) iter.Seq[S] {
 
 // Trim returns a subslice without the first and last elements which
 // contiguously match elem.
-func Trim[T comparable](src []T, elem T) []T {
+func Trim[S ~[]E, E comparable](src S, elem E) S {
 	return TrimRight(TrimLeft(src, elem), elem)
 }
 
 // TrimLeft returns a subslice without the first elements which contiguously
 // match elem.
-func TrimLeft[T comparable](src []T, elem T) []T {
+func TrimLeft[S ~[]E, E comparable](src S, elem E) S {
 	for i := range len(src) {
 		if src[i] != elem {
 			return src[i:]
 		}
 	}
-	return []T{}
+	return []E{}
 }
 
 // TrimRight returns a subslice without the last elements which contiguously
 // match elem.
-func TrimRight[T comparable](src []T, elem T) []T {
+func TrimRight[S ~[]E, E comparable](src S, elem E) S {
 	for i := len(src) - 1; i >= 0; i-- {
 		if src[i] != elem {
 			return src[:i+1]
 		}
 	}
-	return []T{}
+	return []E{}
 }

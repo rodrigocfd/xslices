@@ -12,7 +12,7 @@ Install:
 go get -u github.com/rodrigocfd/xslices
 ```
 
-Documentation
+Documentation:
 
 * https://pkg.go.dev/github.com/rodrigocfd/xslices#pkg-index
 
