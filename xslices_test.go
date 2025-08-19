@@ -67,6 +67,18 @@ func ExampleShallowCopy() {
 	// Output: [30 40 50]
 }
 
+func ExampleSplit() {
+	nums := []int{11, 12, 333, 45, 333, 20, 21}
+
+	for block := range Split(nums, 333) {
+		fmt.Println(block)
+	}
+	// Output:
+	// [11 12]
+	// [45]
+	// [20 21]
+}
+
 func ExampleTrim() {
 	nums := []int{9, 9, 1, 2, 3, 9}
 

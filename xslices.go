@@ -1,5 +1,10 @@
 package xslices
 
+import (
+	"iter"
+	"slices"
+)
+
 // AllTrueFunc returns true if the predicate returns true for all elements.
 func AllTrueFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) bool {
 	for _, elem := range src {
@@ -58,6 +63,24 @@ func ShallowCopy[T any](src []T) []T {
 	cloned := make([]T, len(src))
 	copy(cloned, src)
 	return cloned
+}
+
+// Split iterates over slices over the original slice, separated by the given
+// separator.
+func Split[S ~[]T, T comparable](src S, separator T) iter.Seq[[]T] {
+	return func(yield func([]T) bool) {
+		for {
+			sepIdx := slices.Index(src, separator)
+			if sepIdx == -1 { // separator not found
+				yield(src) // last part with all remaining elements
+				break
+			}
+			if !yield(src[:sepIdx]) {
+				break
+			}
+			src = src[sepIdx+1:]
+		}
+	}
 }
 
 // Trim returns a subslice without the first and last elements which
