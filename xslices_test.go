@@ -62,6 +62,20 @@ func ExampleFilter() {
 	// 2 : axx starts with a
 }
 
+func ExampleGroup() {
+	nums := []int{-1, 8, 2, -9, 5}
+
+	groups := Group(nums, func(i int, num int) string {
+		if num < 0 {
+			return "neg"
+		}
+		return "pos"
+	})
+
+	fmt.Println(groups)
+	// Output: map[neg:[-1 -9] pos:[8 2 5]]
+}
+
 func ExampleIndexFunc() {
 	strs := []string{"bbb", "axx", "app"}
 

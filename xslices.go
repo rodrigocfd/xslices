@@ -62,6 +62,22 @@ func Filter[T any](src []T, pred func(index int, elem T) bool) iter.Seq2[int, T]
 	}
 }
 
+// Group runs fun for each element in src. The value returned by fun is used as
+// the key for the resulting map, each key will contain a slice with the
+// correspondent elements.
+func Group[S ~[]T, T any, K comparable](src S, fun func(index int, elem T) K) map[K]S {
+	finalMap := make(map[K]S, len(src))
+	for i, v := range src {
+		key := fun(i, v)
+		if list, ok := finalMap[key]; ok {
+			finalMap[key] = append(list, v)
+		} else {
+			finalMap[key] = []T{v}
+		}
+	}
+	return finalMap
+}
+
 // IndexFunc is similar to [slices.Index], but pred also includes the element
 // index.
 //
