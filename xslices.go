@@ -21,6 +21,28 @@ func CountFunc[T any](src []T, pred func(elem T) bool) int {
 	return count
 }
 
+// LastIndex returns the index of the last occurrence of elem in src, or -1 if
+// not present.
+func LastIndex[S ~[]T, T comparable](src S, elem T) int {
+	for i := len(src) - 1; i >= 0; i-- {
+		if elem == src[i] {
+			return i
+		}
+	}
+	return -1
+}
+
+// LastIndexFunc returns the index of the last element to which the predicate
+// returns true.
+func LastIndexFunc[S ~[]T, T comparable](src S, pred func(elem T) bool) int {
+	for i := len(src) - 1; i >= 0; i-- {
+		if pred(src[i]) {
+			return i
+		}
+	}
+	return -1
+}
+
 // Map returns a new slice with each element mapped into a new one, according to
 // the given callback.
 func Map[T, U any](src []T, fun func(index int, elem T) U) []U {

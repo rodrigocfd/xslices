@@ -26,6 +26,27 @@ func ExampleCountFunc() {
 	// Output: Numbers greater than 20: 3
 }
 
+func ExampleLastIndex() {
+	nums := []int{55, 10, 10, 9, 33}
+
+	fmt.Println(LastIndex(nums, 10))
+	fmt.Println(LastIndex(nums, 9))
+	// Output:
+	// 2
+	// 3
+}
+
+func ExampleLastIndexFunc() {
+	nums := []int{7, -1, 50, -4, 33}
+
+	i := LastIndexFunc(nums, func(n int) bool {
+		return n < 0
+	})
+
+	fmt.Println("Last negative at index", i)
+	// Output: Last negative at index 3
+}
+
 func ExampleMap() {
 	strs := []string{"abc", "xy", "1234"}
 
