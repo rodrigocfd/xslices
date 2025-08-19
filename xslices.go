@@ -5,10 +5,11 @@ import (
 	"slices"
 )
 
-// AllTrueFunc returns true if the predicate returns true for all elements.
-func AllTrueFunc[S ~[]T, T any](src S, pred func(elem T) bool) bool {
-	for _, elem := range src {
-		if !pred(elem) {
+// AllTrueFunc returns true if the predicate returns true for all elements. The
+// iteration stops at the first return of false.
+func AllTrueFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) bool {
+	for i, v := range src {
+		if !pred(i, v) {
 			return false
 		}
 	}
@@ -35,19 +36,20 @@ func CollectSecond[T, U any](seq iter.Seq2[T, U]) []U {
 	return res
 }
 
-// CountFunc counts how many times the predicate returns true.
-func CountFunc[T any](src []T, pred func(elem T) bool) int {
+// CountFunc calls the predicate for each element of the slice, and counts how
+// many times the predicate returns true.
+func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	count := 0
-	for _, elem := range src {
-		if pred(elem) {
+	for i, v := range src {
+		if pred(i, v) {
 			count++
 		}
 	}
 	return count
 }
 
-// Filter iterates over the indexes and values of a slice, to which the
-// predicate returns true.
+// Filter iterates over the indexes and values of a slice to which the predicate
+// returns true.
 func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[int, T] {
 	return func(yield func(int, T) bool) {
 		for i, v := range src {
@@ -73,9 +75,9 @@ func LastIndex[S ~[]T, T comparable](src S, elem T) int {
 
 // LastIndexFunc returns the index of the last element to which the predicate
 // returns true.
-func LastIndexFunc[S ~[]T, T any](src S, pred func(elem T) bool) int {
+func LastIndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
 	for i := len(src) - 1; i >= 0; i-- {
-		if pred(src[i]) {
+		if pred(i, src[i]) {
 			return i
 		}
 	}

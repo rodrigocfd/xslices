@@ -6,14 +6,14 @@ import (
 )
 
 func ExampleAllTrueFunc() {
-	nums := []int{3, 4, 5}
+	strs := []string{"abc", "ayy", "axx"}
 
-	allPositive := AllTrueFunc(nums, func(n int) bool {
-		return n > 0
+	allStartWithA := AllTrueFunc(strs, func(i int, s string) bool {
+		return s[0] == 'a'
 	})
 
-	fmt.Printf("All numbers are positive: %t", allPositive)
-	// Output: All numbers are positive: true
+	fmt.Println("All strings start with a?", allStartWithA)
+	// Output: All strings start with a? true
 }
 
 func ExampleCollectFirst() {
@@ -37,14 +37,14 @@ func ExampleCollectSecond() {
 }
 
 func ExampleCountFunc() {
-	nums := []int{33, -12, 40, 21}
+	strs := []string{"abc", "yyy", "axx"}
 
-	nPositive := CountFunc(nums, func(n int) bool {
-		return n > 0
+	nStartWithA := CountFunc(strs, func(i int, s string) bool {
+		return s[0] == 'a'
 	})
 
-	fmt.Printf("Positive numbers: %d\n", nPositive)
-	// Output: Positive numbers: 3
+	fmt.Println("How many start with a:", nStartWithA)
+	// Output: How many start with a: 2
 }
 
 func ExampleFilter() {
@@ -73,14 +73,14 @@ func ExampleLastIndex() {
 }
 
 func ExampleLastIndexFunc() {
-	nums := []int{7, -1, 50, -4, 33}
+	strs := []string{"abc", "axx", "yyy"}
 
-	i := LastIndexFunc(nums, func(n int) bool {
-		return n < 0
+	i := LastIndexFunc(strs, func(i int, s string) bool {
+		return s[0] == 'a'
 	})
 
-	fmt.Println("Last negative at index", i)
-	// Output: Last negative at index 3
+	fmt.Println("Index of last string start with a:", i)
+	// Output: Index of last string start with a: 1
 }
 
 func ExampleMap() {
