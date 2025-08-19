@@ -7,7 +7,7 @@ import (
 
 // AllTrueFunc returns true if pred returns true for all elements in src. The
 // iteration stops at the first return of false.
-func AllTrueFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) bool {
+func AllTrueFunc[T any](src []T, pred func(index int, elem T) bool) bool {
 	for i, v := range src {
 		if !pred(i, v) {
 			return false
@@ -50,7 +50,7 @@ func CountFunc[T any](src []T, pred func(index int, elem T) bool) int {
 
 // Filter calls pred for each element in src. If pred returns true, the index
 // and value of this element will be returned in the [iter.Seq2].
-func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[int, T] {
+func Filter[T any](src []T, pred func(index int, elem T) bool) iter.Seq2[int, T] {
 	return func(yield func(int, T) bool) {
 		for i, v := range src {
 			if pred(i, v) {
@@ -67,7 +67,7 @@ func Filter[S ~[]T, T any](src S, pred func(index int, elem T) bool) iter.Seq2[i
 //
 // IndexFunc returns the index of the first element to which pred returns true,
 // or -1 if none.
-func IndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
+func IndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	for i, v := range src {
 		if pred(i, v) {
 			return i
@@ -78,7 +78,7 @@ func IndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
 
 // LastIndex returns the index of the last occurrence of elem in src, or -1 if
 // not present.
-func LastIndex[S ~[]T, T comparable](src S, elem T) int {
+func LastIndex[T comparable](src []T, elem T) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if elem == src[i] {
 			return i
@@ -89,7 +89,7 @@ func LastIndex[S ~[]T, T comparable](src S, elem T) int {
 
 // LastIndexFunc returns the index of the last element to which pred returns
 // true.
-func LastIndexFunc[S ~[]T, T any](src S, pred func(index int, elem T) bool) int {
+func LastIndexFunc[T any](src []T, pred func(index int, elem T) bool) int {
 	for i := len(src) - 1; i >= 0; i-- {
 		if pred(i, src[i]) {
 			return i
@@ -113,7 +113,7 @@ func Map[T, U any](src []T, fun func(index int, elem T) U) []U {
 // previously returned value in the acc argument.
 //
 // The final result of running fun across all elements in src is a single value.
-func Reduce[S ~[]T, T, U any](src S, initVal U, fun func(acc U, index int, elem T) U) U {
+func Reduce[T, U any](src []T, initVal U, fun func(acc U, index int, elem T) U) U {
 	acc := initVal
 	for i, v := range src {
 		acc = fun(acc, i, v)
@@ -122,7 +122,7 @@ func Reduce[S ~[]T, T, U any](src S, initVal U, fun func(acc U, index int, elem 
 }
 
 // ShallowClone returns a newly allocated slice with each element copied.
-func ShallowClone[T any](src []T) []T {
+func ShallowClone[S ~[]T, T any](src S) S {
 	cloned := make([]T, len(src))
 	copy(cloned, src)
 	return cloned
@@ -130,8 +130,8 @@ func ShallowClone[T any](src []T) []T {
 
 // Split returns an [iter.Seq] with subslices over the original src, separated
 // by sep.
-func Split[S ~[]T, T comparable](src S, sep T) iter.Seq[[]T] {
-	return func(yield func([]T) bool) {
+func Split[S ~[]T, T comparable](src S, sep T) iter.Seq[S] {
+	return func(yield func(S) bool) {
 		for {
 			sepIdx := slices.Index(src, sep)
 			if sepIdx == -1 { // separator not found
