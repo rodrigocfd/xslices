@@ -35,6 +35,17 @@ func CollectSecond[A, B any](seq iter.Seq2[A, B]) []B {
 	return res
 }
 
+// CollectUnzip is similar to [slices.Collect], but it collects the first and
+// second values of [iter.Seq2] into two new separated slices.
+func CollectUnzip[A, B any](seq iter.Seq2[A, B]) ([]A, []B) {
+	resA, resB := make([]A, 0), make([]B, 0)
+	for a, b := range seq {
+		resA = append(resA, a)
+		resB = append(resB, b)
+	}
+	return resA, resB
+}
+
 // CountFunc calls pred for each element in src, and counts how many times pred
 // returns true.
 func CountFunc[E any](src []E, pred func(index int, elem E) bool) int {

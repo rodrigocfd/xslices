@@ -26,10 +26,19 @@ func ExampleCollectSecond() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
 
-	indexes := CollectSecond(all)
+	vals := CollectSecond(all)
 
-	fmt.Println(indexes)
+	fmt.Println(vals)
 	// Output: [44 45 46]
+}
+
+func ExampleCollectUnzip() {
+	nums := []int{44, 45, 46}
+	all := slices.All(nums)
+
+	indexes, vals := CollectUnzip(all)
+	fmt.Println(indexes, vals)
+	// Output: [0 1 2] [44 45 46]
 }
 
 func ExampleCountFunc() {
