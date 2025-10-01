@@ -1,15 +1,17 @@
-package xslices
+package xslices_test
 
 import (
 	"errors"
 	"fmt"
 	"iter"
 	"slices"
+
+	"github.com/rodrigocfd/xslices"
 )
 
 func ExampleAppendN() {
 	nums := []int{4, 5, 6}
-	nums = AppendN(nums, 3, 900)
+	nums = xslices.AppendN(nums, 3, 900)
 	fmt.Println(nums)
 	// Output: [4 5 6 900 900 900]
 }
@@ -29,7 +31,7 @@ func ExampleCollectFallible() {
 	}
 
 	numsErrs := generateNums()
-	nums, err := CollectFallible(numsErrs)
+	nums, err := xslices.CollectFallible(numsErrs)
 	fmt.Println(nums, err)
 	// Output: [] oops!
 }
@@ -38,7 +40,7 @@ func ExampleCollectFirst() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
 
-	indexes := CollectFirst(all)
+	indexes := xslices.CollectFirst(all)
 
 	fmt.Println(indexes)
 	// Output: [0 1 2]
@@ -48,7 +50,7 @@ func ExampleCollectSecond() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
 
-	vals := CollectSecond(all)
+	vals := xslices.CollectSecond(all)
 
 	fmt.Println(vals)
 	// Output: [44 45 46]
@@ -58,7 +60,7 @@ func ExampleCollectUnzip() {
 	nums := []int{44, 45, 46}
 	all := slices.All(nums)
 
-	indexes, vals := CollectUnzip(all)
+	indexes, vals := xslices.CollectUnzip(all)
 	fmt.Println(indexes, vals)
 	// Output: [0 1 2] [44 45 46]
 }
@@ -66,7 +68,7 @@ func ExampleCollectUnzip() {
 func ExampleCountFunc() {
 	strs := []string{"abc", "yyy", "axx"}
 
-	nStartWithA := CountFunc(strs, func(i int, s string) bool {
+	nStartWithA := xslices.CountFunc(strs, func(i int, s string) bool {
 		return s[0] == 'a'
 	})
 
@@ -77,7 +79,7 @@ func ExampleCountFunc() {
 func ExampleEvery() {
 	nums := []int{3, 3, 3, 3}
 
-	onlyThree := Every(nums, 3)
+	onlyThree := xslices.Every(nums, 3)
 
 	fmt.Println("All elements are 3:", onlyThree)
 	// Output: All elements are 3: true
@@ -86,7 +88,7 @@ func ExampleEvery() {
 func ExampleEveryFunc() {
 	strs := []string{"abc", "ayy", "axx"}
 
-	allStartWithA := EveryFunc(strs, func(i int, s string) bool {
+	allStartWithA := xslices.EveryFunc(strs, func(i int, s string) bool {
 		return s[0] == 'a'
 	})
 
@@ -97,7 +99,7 @@ func ExampleEveryFunc() {
 func ExampleFilter() {
 	strs := []string{"abc", "yyy", "axx"}
 
-	seq := Filter(strs, func(i int, s string) bool {
+	seq := xslices.Filter(strs, func(i int, s string) bool {
 		return s[0] == 'a'
 	})
 
@@ -112,7 +114,7 @@ func ExampleFilter() {
 func ExampleGroup() {
 	nums := []int{-1, 8, 2, -9, 5}
 
-	groups := Group(nums, func(i int, num int) string {
+	groups := xslices.Group(nums, func(i int, num int) string {
 		if num < 0 {
 			return "neg"
 		}
@@ -126,7 +128,7 @@ func ExampleGroup() {
 func ExampleIndexFunc() {
 	strs := []string{"bbb", "axx", "app"}
 
-	i := IndexFunc(strs, func(i int, s string) bool {
+	i := xslices.IndexFunc(strs, func(i int, s string) bool {
 		return s[0] == 'a'
 	})
 
@@ -137,8 +139,8 @@ func ExampleIndexFunc() {
 func ExampleLastIndex() {
 	nums := []int{55, 10, 10, 9, 33}
 
-	fmt.Println(LastIndex(nums, 10))
-	fmt.Println(LastIndex(nums, 9))
+	fmt.Println(xslices.LastIndex(nums, 10))
+	fmt.Println(xslices.LastIndex(nums, 9))
 	// Output:
 	// 2
 	// 3
@@ -147,7 +149,7 @@ func ExampleLastIndex() {
 func ExampleLastIndexFunc() {
 	strs := []string{"abc", "axx", "yyy"}
 
-	i := LastIndexFunc(strs, func(i int, s string) bool {
+	i := xslices.LastIndexFunc(strs, func(i int, s string) bool {
 		return s[0] == 'a'
 	})
 
@@ -158,7 +160,7 @@ func ExampleLastIndexFunc() {
 func ExampleMap() {
 	strs := []string{"abc", "xy", "1234"}
 
-	lengths := Map(strs, func(index int, s string) int {
+	lengths := xslices.Map(strs, func(index int, s string) int {
 		return len(s)
 	})
 
@@ -170,7 +172,7 @@ func ExampleReduce() {
 	runes := []rune{'x', 'y', 'z'}
 	initStr := "aaa"
 
-	finalStr := Reduce(runes, initStr, func(acc string, i int, r rune) string {
+	finalStr := xslices.Reduce(runes, initStr, func(acc string, i int, r rune) string {
 		return acc + string(r)
 	})
 
@@ -180,7 +182,7 @@ func ExampleReduce() {
 
 func ExampleRemoveDuplicates() {
 	nums := []int{1, 1, 2, 3, 3, 4}
-	nums = RemoveDuplicates(nums)
+	nums = xslices.RemoveDuplicates(nums)
 	fmt.Println(nums)
 	// Output: [1 2 3 4]
 }
@@ -188,7 +190,7 @@ func ExampleRemoveDuplicates() {
 func ExampleShallowClone() {
 	nums := []int{30, 40, 50}
 
-	cloned := ShallowClone(nums)
+	cloned := xslices.ShallowClone(nums)
 
 	fmt.Println(cloned)
 	// Output: [30 40 50]
@@ -197,7 +199,7 @@ func ExampleShallowClone() {
 func ExampleSplit() {
 	nums := []int{11, 12, 333, 45, 333, 20, 21}
 
-	for block := range Split(nums, 333) {
+	for block := range xslices.Split(nums, 333) {
 		fmt.Println(block)
 	}
 	// Output:
@@ -209,7 +211,7 @@ func ExampleSplit() {
 func ExampleTrim() {
 	nums := []int{9, 9, 1, 2, 3, 9}
 
-	noNine := Trim(nums, 9)
+	noNine := xslices.Trim(nums, 9)
 
 	fmt.Println(noNine)
 	// Output: [1 2 3]
@@ -218,7 +220,7 @@ func ExampleTrim() {
 func ExampleTrimLeft() {
 	nums := []int{4, 4, 4, 3, 2, 8}
 
-	noFour := TrimLeft(nums, 4)
+	noFour := xslices.TrimLeft(nums, 4)
 
 	fmt.Println(noFour)
 	// Output: [3 2 8]
@@ -227,7 +229,7 @@ func ExampleTrimLeft() {
 func ExampleTrimRight() {
 	nums := []int{3, 5, 1, 7, 7}
 
-	noSeven := TrimRight(nums, 7)
+	noSeven := xslices.TrimRight(nums, 7)
 
 	fmt.Println(noSeven)
 	// Output: [3 5 1]
