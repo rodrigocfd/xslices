@@ -1,7 +1,9 @@
 package xslices
 
 import (
+	"errors"
 	"fmt"
+	"iter"
 	"slices"
 )
 
@@ -10,6 +12,26 @@ func ExampleAppendN() {
 	nums = AppendN(nums, 3, 900)
 	fmt.Println(nums)
 	// Output: [4 5 6 900 900 900]
+}
+
+func ExampleCollectFallible() {
+	generateNums := func() iter.Seq2[int, error] {
+		return func(yield func(int, error) bool) {
+			nums := []int{44, 45, 46}
+			errs := []error{nil, errors.New("oops!"), nil}
+
+			for i := range len(nums) {
+				if !yield(nums[i], errs[i]) {
+					return
+				}
+			}
+		}
+	}
+
+	numsErrs := generateNums()
+	nums, err := CollectFallible(numsErrs)
+	fmt.Println(nums, err)
+	// Output: [] oops!
 }
 
 func ExampleCollectFirst() {

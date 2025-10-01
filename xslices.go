@@ -15,6 +15,23 @@ func AppendN[S ~[]E, E any](src S, n int, elem E) S {
 	return res
 }
 
+// CollectFallible is similar to [slices.Collect], but it collects only the
+// first value of each [iter.Seq2] into a new slice. The second returned value
+// will be nil.
+//
+// However, if at any point of the iteration, the second value – the error – is
+// not nil, the iteration stops and it returns nil and the error.
+func CollectFallible[E any](seq iter.Seq2[E, error]) ([]E, error) {
+	res := make([]E, 0)
+	for v, err := range seq {
+		if err != nil {
+			return nil, err
+		}
+		res = append(res, v)
+	}
+	return res, nil
+}
+
 // CollectFirst is similar to [slices.Collect], but it collects only the first
 // value of each [iter.Seq2] into a new slice. The second value is discarded.
 func CollectFirst[A, B any](seq iter.Seq2[A, B]) []A {
